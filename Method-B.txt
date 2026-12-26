@@ -6,6 +6,11 @@ on a BMW head unit, then use the Store on the car's screen to install apps from
 this repository. It is written for someone who has not worked with this project
 before.
 
+This repository is separate from `idrive7-8-ssh-root`. That repository covers
+flashing the head-unit firmware and enabling root SSH; this repository covers
+installing the MGU Store and its apps on compatible firmware. You do not need
+to place or clone this repository inside `idrive7-8-ssh-root`.
+
 The computer is used to install the Store. After that, browsing for, installing,
 updating and removing individual apps is done in the car's MGU Store app. You do
 not build this repository's apps or copy them to the car by hand for Method B.
@@ -189,8 +194,8 @@ https://github.com/robertnisipeanu/mgu-store#install
 MGU Store source code and current documentation:
 https://github.com/robertnisipeanu/mgu-store
 
-Root SSH tool mentioned by this repository:
-https://github.com/cauliflowermossgrape/idrive7-8-ssh-root
+Separate firmware-flashing and root SSH instructions (`idrive7-8-ssh-root`):
+https://github.com/cauliflowermossgrape/idrive7-8-ssh-root/blob/main/jailbreak-instructions.txt
 
 This guide covers Method B only. Method A is an installation service, and
 Method C is the separate developer process for building and deploying apps.
