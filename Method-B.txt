@@ -1,0 +1,196 @@
+METHOD B: INSTALL THE MGU STORE
+================================
+
+This guide explains Method B from this repository's README: install the MGU Store
+on a BMW head unit, then use the Store on the car's screen to install apps from
+this repository. It is written for someone who has not worked with this project
+before.
+
+The computer is used to install the Store. After that, browsing for, installing,
+updating and removing individual apps is done in the car's MGU Store app. You do
+not build this repository's apps or copy them to the car by hand for Method B.
+
+IMPORTANT: ROOT ACCESS IS A PREREQUISITE
+----------------------------------------
+
+The head unit must already have root SSH access enabled, and you need the
+corresponding root SSH private key or the root-access tool that holds it. The
+MGU Store installer does not root the head unit. The project does not provide
+instructions for obtaining root access. If you do not already have it, stop
+here and consult an appropriate community guide and understand its risks before
+continuing.
+
+The root key is sensitive: do not send it to anyone, post it online, or put it
+in a repository. Only select or provide it to the installer running on your
+own computer.
+
+WHAT YOU WILL NEED
+------------------
+
+1. A BMW with an MGU head unit (iDrive 7 or iDrive 8). The apps in this
+   repository are intended for compatible BMW MGU systems; check each app's
+   listing and description for compatibility.
+2. Root SSH access to that head unit, plus the root private key or the
+   root-access tool associated with it.
+3. A computer running Windows 10/11, macOS or Linux, with internet access.
+   The computer needs to reach GitHub to download the installer.
+4. A way to connect the computer to the head unit:
+   - the car's Wi-Fi hotspot, or
+   - an ENET cable.
+5. The car parked and on stable power for the full installation and restart.
+
+The installer uses the computer's built-in SSH tools on Windows, macOS and
+Linux. You do not need this repository, Python, Node.js, a compiler, or BMW's
+app SDK for Method B.
+
+BEFORE YOU START
+----------------
+
+1. Park the car safely. Do not begin while driving. Keep the car on stable
+   power, and do not switch off the head unit or disconnect the computer during
+   the install or restart.
+2. Connect the computer to the car:
+   - For Wi-Fi, connect the computer to the BMW's Wi-Fi hotspot.
+   - For ENET, connect the cable between the computer and the car. If your
+     computer has no Ethernet port, use a suitable Ethernet adapter.
+3. Make sure the computer can access the internet and GitHub. The installer is
+   downloaded from GitHub while you run it.
+4. Find the root key or root-access tool before opening the installer. If you
+   do not know where the private key is, do not guess or choose another key.
+   The installer can prompt you to locate the key/tool when it needs it.
+5. Close other terminal windows that might be running commands against the
+   head unit. You only need one installation session.
+
+INSTALL THE MGU STORE
+---------------------
+
+Choose the instructions for your computer. Run only the command for your
+operating system.
+
+WINDOWS 10/11 (POWERSHELL)
+
+1. Open the Start menu, type "PowerShell", and open Windows PowerShell or
+   Terminal with a PowerShell tab. Administrator access is not normally needed.
+2. Copy this complete command and paste it at the PowerShell prompt:
+
+   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/robertnisipeanu/mgu-store/main/deploy/install.ps1))) first-install
+
+3. Press Enter. PowerShell downloads and runs the official MGU Store installer.
+   Keep the window open while it runs.
+
+macOS OR LINUX (TERMINAL)
+
+1. Open Terminal.
+2. Copy this complete command and paste it at the prompt:
+
+   curl -fsSL https://raw.githubusercontent.com/robertnisipeanu/mgu-store/main/deploy/install.sh | sh -s -- first-install
+
+3. Press Enter. The command downloads and runs the official MGU Store installer.
+   Keep the terminal open while it runs.
+
+ANSWER THE INSTALLER'S PROMPTS
+------------------------------
+
+The installer first looks for a way to reach the head unit and reports which
+connection it is using. Follow the prompts it prints; the exact prompts can
+vary depending on whether the installer already has a usable SSH key.
+
+1. If it asks for the root SSH key or the tool used to enable root SSH, select
+   the correct one:
+   - On Windows, select the root tool's MGU-SSH.exe if the installer asks for
+     that tool, or select the private-key file if it asks for a key.
+   - On macOS or Linux, provide the requested key/tool path as prompted. If it
+     asks for the tool's folder, you can drag that folder from the file manager
+     into Terminal to enter its path.
+   Do not select an unrelated key. Never paste a private-key's contents into
+   the terminal or a message.
+2. Wait while the installer checks the head unit and prepares the installation.
+   Read the output. If its check reports that the unit or connection is not
+   supported, or that a required check failed, do not try to force the install.
+   Resolve the reported issue using the MGU Store documentation first.
+3. When it asks:
+
+       Restart the head unit now? [y/N]
+
+   type y and press Enter to restart now. The default is No, so pressing Enter
+   without typing y does not approve the restart. The restart is needed for the
+   Store to appear in the car's apps.
+4. Leave the car and computer alone while the head unit restarts. The display
+   may go blank during the restart. Do not disconnect power or the ENET cable
+   just because the screen is temporarily blank.
+5. Wait for the head unit to finish starting. The MGU Store tile should appear
+   among the car's apps.
+
+INSTALL AN APP FROM THIS REPOSITORY
+----------------------------------
+
+1. On the car's screen, open the MGU Store tile.
+2. Open the Store page and browse the available apps. This repository is a
+   built-in Store source, so its compatible apps should be listed without you
+   manually adding this repository.
+3. Select the app you want. Read its description, requirements and any
+   compatibility notes before installing it.
+4. Choose Install on the app's page and wait for the Store to finish. Keep the
+   head unit powered while it downloads and installs.
+5. If the Store reports that a restart is pending, restart the head unit from
+   the Store's Settings or when convenient. On iDrive 8, installs and removals
+   take effect at the next head-unit restart.
+6. Return to the car's apps and open the installed app.
+
+UPDATING OR REMOVING APPS
+-------------------------
+
+Use the MGU Store on the car; you do not need to repeat the computer
+installation for routine app updates.
+
+- To check for updates, open Installed in the Store. Select Update for one app
+  or Update all if you want to update every listed app. Updates are not silently
+  installed in the background; review the offered updates and choose when to
+  apply them.
+- To remove one app, open that app in the Store and choose its remove/uninstall
+  action. A head-unit restart may be needed before the removal takes effect.
+- The Store's separate computer-side uninstall command removes the Store setup
+  and may remove all apps and tools installed through it, including items from
+  other sources. Do not use that command just to remove one app. Read the
+  MGU Store uninstall instructions and its confirmation prompt carefully before
+  removing the Store itself.
+
+IF THE INSTALLER CANNOT FIND OR REACH THE HEAD UNIT
+---------------------------------------------------
+
+1. Confirm the car is parked, the head unit is on, and the computer is
+   connected to the correct BMW hotspot or ENET connection.
+2. Confirm root SSH is enabled and that you are using the matching root key or
+   root-access tool. A normal computer login key will not substitute for it.
+3. If automatic discovery does not work, use the installer's documented
+   --host option to specify the head unit's SSH address. For the car's Wi-Fi
+   hotspot, the MGU Store documentation gives 172.16.222.97 as the default
+   address; the address can differ on another connection or setup.
+4. If the head unit requires a non-default SSH port, use the documented
+   --port option. The default SSH port is 22.
+5. Run the installer again only after correcting the connection or key problem.
+   Do not bypass a failed compatibility check.
+
+For example, on macOS or Linux, extra documented options go after
+"first-install":
+
+   curl -fsSL https://raw.githubusercontent.com/robertnisipeanu/mgu-store/main/deploy/install.sh | sh -s -- first-install --host 172.16.222.97 --identity "$HOME/.ssh/id_mgu"
+
+On Windows, the same options are added after "first-install" in the PowerShell
+command. Use the actual address and key path for your setup; the example path
+may not exist on your computer.
+
+OFFICIAL REFERENCES
+-------------------
+
+MGU Store installation and usage instructions:
+https://github.com/robertnisipeanu/mgu-store#install
+
+MGU Store source code and current documentation:
+https://github.com/robertnisipeanu/mgu-store
+
+Root SSH tool mentioned by this repository:
+https://github.com/cauliflowermossgrape/idrive7-8-ssh-root
+
+This guide covers Method B only. Method A is an installation service, and
+Method C is the separate developer process for building and deploying apps.
